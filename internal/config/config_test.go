@@ -973,6 +973,13 @@ func TestAppendPreservesAndMerges(t *testing.T) {
 		if got := readFileForTest(t, p); got != before {
 			t.Errorf("不変 expected:\nbefore:\n%s\ngot:\n%s", before, got)
 		}
+		entries, err := os.ReadDir(dir)
+		if err != nil {
+			t.Fatalf("ReadDir error: %v", err)
+		}
+		if len(entries) != 1 || entries[0].Name() != "mdots.toml" {
+			t.Errorf("失敗時に残るファイルがある: %v", entries)
+		}
 	})
 }
 
