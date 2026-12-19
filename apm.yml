@@ -1,12 +1,13 @@
 name: agent-skills
 version: 1.0.0
 targets:
-  - agent-skills
+  - opencode
 
 dependencies:
   apm:
-    - mattpocock/skills
+    - ~/.templates/.common.instructions.md
     - humanlayer/skills/plugins/show-me
+    - mattpocock/skills
   mcp: []
 includes: auto
 scripts: {}
