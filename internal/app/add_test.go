@@ -116,6 +116,26 @@ func TestAddWithTargetMergesNewTarget(t *testing.T) {
 	}
 }
 
+// Seam: 実行系境界 (add の未定義default_target許容)
+func TestAddWithUndefinedDefaultTargetCreatesTarget(t *testing.T) {
+	store, _ := setupStoreWithHome(t,
+		nil,
+		map[string]string{".vimrc": "x\n"},
+		"default_target = \"nope\"\n[targets.base.\"~/.a\"]\nsrc = \"dotfiles/base/.a\"\n",
+	)
+
+	key, src, resolved, err := Add(store, "~/.vimrc", "")
+	if err != nil {
+		t.Fatalf("Add(~/.vimrc) error = %v, want nil", err)
+	}
+	if key != "~/.vimrc" || src != "dotfiles/nope/.vimrc" || resolved != "nope" {
+		t.Errorf("Add = (%q, %q, %q), want (%q, %q, %q)", key, src, resolved, "~/.vimrc", "dotfiles/nope/.vimrc", "nope")
+	}
+	if body := readTomlForAddTest(t, store); !strings.Contains(body, "[targets.nope.\"~/.vimrc\"]") {
+		t.Errorf("mdots.toml should contain the new target, got:\n%s", body)
+	}
+}
+
 func TestAddPullCollectsAfterAdd(t *testing.T) {
 	store, _ := setupStoreWithHome(t,
 		nil,

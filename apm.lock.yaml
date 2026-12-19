@@ -9,7 +9,7 @@ dependencies:
   package_type: apm_package
   source: local
   local_path: ~/.templates/.common.instructions.md
-  content_hash: sha256:ada200c3362da01ee869c2a0478c9d01d19c6c5fbd378822af5afa5feb21ce39
+  content_hash: sha256:06f632a72d1d393a08c127e29df3693768dec8d8d16ce2e9246eadd264b2bf81
 - repo_url: humanlayer/skills
   name: show-me
   host: github.com
